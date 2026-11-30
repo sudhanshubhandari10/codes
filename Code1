@@ -1,0 +1,22 @@
+class Solution {
+    public boolean isBipartite(int[][] graph) {
+        int[] col = new int[graph.length];
+        for (int i=0; i<graph.length; i++) {
+            if (col[i] == 0 && !dfs(i, 1,  graph, col)) return false;
+        }
+        return true;
+    }
+    private boolean dfs(int i, int nodecol, int[][] graph, int[] col) {
+        col[i] = nodecol;
+
+        for (int j=0; j<graph[i].length; j++) {
+            int neigh = graph[i][j];
+            if (col[neigh] == 0) {
+                col[neigh] = (col[i]==1) ? 2 : 1;
+                if (!dfs(neigh, col[neigh], graph, col)) return false;
+            }
+            else if (col[neigh] == col[i]) return false;
+        }
+        return true;
+    }
+}
