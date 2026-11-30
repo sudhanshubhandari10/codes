@@ -1,0 +1,44 @@
+class Pair {
+    int i, j;
+    Pair (int i, int j) {
+        this.i = i;
+        this.j = j;
+    }
+}
+class Solution {
+    public int numEnclaves(int[][] grid) {
+        Queue<Pair> q = new LinkedList<>();
+        boolean[][] vis = new boolean[grid.length][grid[0].length];
+        for (int i=0; i<grid.length; i++) {
+            for (int j=0; j<grid[0].length; j++) {
+                if ((i==0 || i==grid.length-1 || j==0 || j==grid[0].length-1) && !vis[i][j] && grid[i][j]==1) {
+                    q.add(new Pair(i, j));
+                    vis[i][j] = true;
+                }
+            }
+        }
+            
+        int[] delr = {-1, 0, 1, 0};
+        int[] delc = {0, 1, 0, -1};
+        while (!q.isEmpty()) {
+            Pair front = q.remove();
+            int r=front.i, c=front.j;
+
+            for (int i=0; i<4; i++) {
+                int nr=r+delr[i], nc = c+delc[i];
+
+                if (nr>=0 && nr<grid.length && nc>=0 && nc<grid[0].length && !vis[nr][nc] && grid[nr][nc]==1) {
+                    q.add(new Pair(nr, nc));
+                    vis[nr][nc] = true;
+                }
+            }
+        }
+        int count = 0;
+        for (int i=0; i<grid.length; i++) {
+            for (int j=0; j<grid[0].length; j++) {
+                if (grid[i][j]==1 && !vis[i][j]) count++;
+            }
+        }
+        return count;
+    }
+}
